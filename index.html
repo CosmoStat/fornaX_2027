@@ -83,6 +83,16 @@
     font-size: .68rem; line-height: 1.35; opacity: .8;
     color: #fff; text-shadow: 0 1px 3px rgba(0,0,0,.9);
   }
+  /* Small labels naming the two skies in the banner image */
+  .fx-sky {
+    position: absolute; top: 14px; margin: 0;
+    padding: 4px 12px; border-radius: 999px;
+    background: rgba(0,0,0,.45);   /* see-through dark backing for contrast */
+    font-size: .85rem; letter-spacing: .03em;
+    color: #fff; text-shadow: 0 1px 2px rgba(0,0,0,.8);
+  }
+  .fx-sky-left { left: 16px; }
+  .fx-sky-right { right: 16px; }
   /* Narrow screens: credit spans the bottom, arrow moves up above it */
   @media (max-width: 700px) {
     .fx-credit { left: 16px; max-width: none; text-align: center; }
@@ -419,6 +429,8 @@
 <div class="fx-meeting">
 
   <header class="fx-hero">
+    <p class="fx-sky fx-sky-left"><em>XMM-Newton</em> sky</p>
+    <p class="fx-sky fx-sky-right"><em>Euclid</em> sky</p>
     <h1>FornaX collaboration meeting 2027</h1>
     <p class="fx-sub">Salamanca &middot; 5&ndash;9 April</p>
     <nav class="fx-nav" aria-label="Page sections">

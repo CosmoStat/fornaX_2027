@@ -70,15 +70,24 @@
     /* Dark tint keeps the text readable over the photo; darker at the bottom where the pavement is lighter. */
     background:
       linear-gradient(to bottom, rgba(30,35,46,.40) 0%, rgba(30,35,46,.20) 40%, rgba(30,35,46,.78) 100%),
-      #2a303c url("imgs/front_new_wide.jpg") center 40% / cover no-repeat;
+      #2a303c url("imgs/front_wide_cheesy.jpg") center 40% / cover no-repeat;
   }
-  /* Tall screens (phones): use the full portrait photo so the town hall isn't cropped at the sides */
+  /* Tall screens (phones): keep the town hall centred */
   @media (orientation: portrait) {
-    .fx-hero {
-      background:
-        linear-gradient(to bottom, rgba(30,35,46,.40) 0%, rgba(30,35,46,.20) 40%, rgba(30,35,46,.78) 100%),
-        #2a303c url("imgs/front_new_tall.jpg") center 35% / cover no-repeat;
-    }
+    .fx-hero { background-position: center, center center; }
+  }
+  /* Image credit, small in the bottom-right corner of the banner */
+  .fx-credit {
+    position: absolute; right: 16px; bottom: 8px; max-width: calc(50% - 40px);  /* stays right of the scroll arrow */
+    margin: 0; text-align: right;
+    font-size: .68rem; line-height: 1.35; opacity: .8;
+    color: #fff; text-shadow: 0 1px 3px rgba(0,0,0,.9);
+  }
+  /* Narrow screens: credit spans the bottom, arrow moves up above it */
+  @media (max-width: 700px) {
+    .fx-credit { left: 16px; max-width: none; text-align: center; }
+    .fx-scroll { bottom: 72px; }
+    .fx-hero { padding-bottom: 140px; }
   }
   .fx-hero h1 { font-size: clamp(2.5rem, 7vw, 5rem); line-height: 1.1; }
   /* Title and subtitle in white, with a thin black outline and a soft dark halo so they stand out from the photo */
@@ -422,6 +431,7 @@
       <span>Scroll</span>
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
     </a>
+    <p class="fx-credit">Credit: Euclid image: ESA/Euclid/Euclid Consortium/NASA, processing by J.-C. Cuillandre, E. Bertin, G. Anselmi;<br>X-ray image: F.&nbsp;Pacaud, I.&nbsp;Muñoz Rodríguez</p>
   </header>
 
   <section class="fx-section" id="general-information">

@@ -307,6 +307,9 @@
   .fx-map-key { width: 20px; height: 20px; font-size: .75rem; vertical-align: 1px; border-width: 1.5px; }
   .fx-map-key-venue, .fx-pin-venue { background: var(--fx-accent); color: #fff; border-color: #fff; }
   .fx-pin-venue { width: 34px; height: 34px; font-size: 1.1rem; }
+  .fx-map-key-hotel, .fx-pin-hotel { background: var(--fx-almagre); color: #fff; border-color: #fff;
+    font-family: "Source Sans 3", "Source Sans Pro", sans-serif; font-weight: 700; }
+  .fx-pin-hotel { width: 30px; height: 30px; }
   .fx-map .leaflet-popup-content { font: .95rem/1.4 "Source Sans 3", "Source Sans Pro", sans-serif; margin: 10px 14px; }
   .fx-visits .fx-visit-name {
     font-family: "Vitor", Georgia, serif; font-size: 1.3rem; letter-spacing: .02em; margin-bottom: 4px;
@@ -353,20 +356,10 @@
   @media (max-width: 600px) { .fx-gallery.fx-gallery-natural { grid-template-columns: 1fr; } }
   /* Venue photo carousel: swipe or scroll natively; buttons and dots are added by the script below */
   .fx-carousel { position: relative; margin: 8px 0 20px; }
-  /* Excursion: the two options side by side, stacked on narrow screens */
-  .fx-options { display: grid; grid-template-columns: 1fr 1fr; gap: 28px; margin-top: 8px; }
-  /* Sized so both option titles stay on one line; shrinks with the window until the columns stack */
-  .fx-option h3 { margin-top: 0; font-size: min(1.15rem, calc(2.1vw - 1.5px)); }
-  @media (max-width: 640px) { .fx-option h3 { font-size: 1.15rem; } }
-  .fx-option p { margin: 8px 0 0; font-size: .95rem; }
-  .fx-option .fx-carousel { margin: 8px 0 4px; }
-  .fx-option .fx-car-slide img { aspect-ratio: 4 / 3; }
-  .fx-option .fx-car-btn { width: 32px; height: 32px; font-size: 20px; }
-  .fx-option .fx-car-prev { left: 8px; }
-  .fx-option .fx-car-next { right: 8px; }
-  .fx-option .fx-car-dots { margin-top: 8px; }
-  .fx-option .fx-car-slide figcaption { padding: 24px 12px 10px; font-size: .85rem; }
-  @media (max-width: 640px) { .fx-options { grid-template-columns: 1fr; } }
+  /* Excursion: one destination, single column */
+  .fx-options { display: grid; grid-template-columns: 1fr; gap: 28px; margin-top: 8px; }
+  .fx-option h3 { margin-top: 0; font-size: 1.15rem; }
+  .fx-option p { margin: 8px 0 0; }
   .fx-car-track {
     display: flex; overflow-x: auto; scroll-snap-type: x mandatory; scroll-behavior: smooth;
     border-radius: 10px; scrollbar-width: none;
@@ -529,23 +522,7 @@
     <p class="fx-tbc">A detailed programme will be published closer to the meeting.</p>
 
     <h3 id="registration">Registration</h3>
-    <p><strong>Registration will open in early January 2027.</strong> Come back to this page for updates.</p>
-    <!-- 
-    <table class="fx-table">
-      <tbody>
-        <tr><th scope="row">Registration opens</th><td>Early January 2027</td></tr>
-        <tr><th scope="row">Registration deadline</th><td class="fx-tbc">To be announced</td></tr>
-        <tr><th scope="row">Registration fee</th><td class="fx-tbc">To be announced</td></tr>
-        <tr><th scope="row">Abstract / talk submission</th><td class="fx-tbc">To be announced</td></tr>
-      </tbody>
-    </table>
-
-    <div class="fx-cta">-->
-      
-      <!-- When the form is ready, replace "#" with its link and update the text above. 
-      <a class="fx-btn" href="#" aria-disabled="true">Registration form</a>
-    </div>
-    -->
+    <p><strong>Registration will open in early January 2027.</strong> The registration fee is <strong>150&nbsp;&euro;</strong>, which includes the coffee breaks, lunches and the welcome reception. Come back to this page for updates.</p>
 
     <h3>Venue</h3>
     <p>
@@ -628,9 +605,14 @@
     </div>
     </details>
     <h3>Accommodation</h3>
-    <p class="fx-tbc">
-      A list of recommended hotels will be published. <!-- with the registration form on the
-      <a href="http://fornax.pbworks.com/">FornaX wiki</a>.-->
+    <p>
+      Rooms are available at the <a href="https://colegiofonseca.usal.es/habitaciones/">Hospeder&iacute;a Fonseca</a>,
+      about a 10-minute walk from the venue, with breakfast included:
+      70&nbsp;&euro; per night for a single room, 85&nbsp;&euro; per night for a double room.
+      Please book by <strong>15 February 2027</strong>.
+      For how to book, see the
+      <a href="http://fornax.pbworks.com/w/page/165679233/2027%20Annual%20meeting">FornaX PBworks page</a>
+      or email <a href="mailto:ivan.munozrodriguez@cea.fr">Iv&aacute;n</a>.
     </p>
 
     <h3>Organisation</h3>
@@ -809,9 +791,11 @@
     </details>
 
     <div id="visits-map" class="fx-map" data-venue-lat="40.96167" data-venue-lng="-5.66515"
-      role="region" aria-label="Map of the venue and recommended visits"></div>
+      data-hotel-lat="40.96526" data-hotel-lng="-5.67015"
+      role="region" aria-label="Map of the venue, the Hospedería Fonseca and recommended visits"></div>
     <p class="fx-map-note">
       <span class="fx-map-key fx-map-key-venue">&#9733;</span> The venue, Palacio de Anaya &middot;
+      <span class="fx-map-key fx-map-key-hotel">H</span> Hospeder&iacute;a Fonseca, where rooms are available &middot;
       <span class="fx-map-key">1</span> Numbers match the list above. Click a pin for its name.
     </p>
   </section>
@@ -820,51 +804,23 @@
     <h2>Excursion</h2>
 
     <p>
-      As part of the meeting, participants are invited to join an excursion.
-      There are <strong>two possible destinations</strong>: participants will be asked which one they prefer,
-      and <strong>only one of them will take place</strong>.
+      On Thursday 8 April, we will visit La Alberca and the Sierra de Francia,
+      in the mountains south of Salamanca.
+      We will propose hikes for different levels, so everyone can join.
+      The conference dinner will take place in Salamanca after we come back from La Alberca.
     </p>
 
     <table class="fx-table">
       <tbody>
         <tr><th scope="row">Date</th><td>Thursday 8 April 2027</td></tr>
         <tr><th scope="row">Departure</th><td class="fx-tbc">To be announced</td></tr>
-        <tr><th scope="row">Cost</th><td class="fx-tbc">To be announced</td></tr>
+        <tr><th scope="row">Cost</th><td>80&nbsp;&euro;, including the conference dinner</td></tr>
       </tbody>
     </table>
 
     <div class="fx-options">
     <div class="fx-option">
-    <h3>Option 1: Segovia</h3>
-    <div class="fx-carousel" data-carousel aria-roledescription="carousel" aria-label="Photos of Segovia">
-      <div class="fx-car-track" tabindex="0">
-        <figure class="fx-car-slide" aria-roledescription="slide" aria-label="1 of 3">
-          <img src="imgs/segovia2.jpg" alt="The two-tier arches of Segovia's Roman aqueduct behind a bed of tulips" loading="lazy">
-          <figcaption><span>The Roman aqueduct</span><span class="fx-car-count">1 / 3</span></figcaption>
-        </figure>
-        <figure class="fx-car-slide" aria-roledescription="slide" aria-label="2 of 3">
-          <img src="imgs/segovia3.jpg" alt="Segovia's Gothic cathedral under a blue sky" loading="lazy">
-          <figcaption><span>Segovia Cathedral</span><span class="fx-car-count">2 / 3</span></figcaption>
-        </figure>
-        <figure class="fx-car-slide" aria-roledescription="slide" aria-label="3 of 3">
-          <img src="imgs/segovia1.webp" alt="The Alcázar of Segovia on its rocky outcrop, with the cathedral behind" loading="lazy">
-          <figcaption><span>The Alcázar, with the cathedral behind</span><span class="fx-car-count">3 / 3</span></figcaption>
-        </figure>
-      </div>
-      <button type="button" class="fx-car-btn fx-car-prev" aria-label="Previous photo">&#8249;</button>
-      <button type="button" class="fx-car-btn fx-car-next" aria-label="Next photo">&#8250;</button>
-      <div class="fx-car-dots"></div>
-    </div>
-
-    <p>
-      Segovia's old town and its Roman aqueduct are a UNESCO World Heritage Site.
-      Its best-known sights are the aqueduct, which crosses the city's Plaza del Azoguejo;
-      the Gothic cathedral; and the Alc&aacute;zar, a castle on a rocky outcrop above two rivers.
-    </p>
-
-    </div>
-    <div class="fx-option">
-    <h3>Option 2: La Alberca and Sierra de Francia</h3>
+    <h3>La Alberca and Sierra de Francia</h3>
     <div class="fx-carousel" data-carousel aria-roledescription="carousel" aria-label="Photos of La Alberca and the Sierra de Francia">
       <div class="fx-car-track" tabindex="0">
         <figure class="fx-car-slide" aria-roledescription="slide" aria-label="1 of 3">
@@ -937,6 +893,10 @@
     L.marker(venue, { icon: pin('fx-pin-venue', '&#9733;', 38), title: 'Palacio de Anaya', zIndexOffset: 1000 })
       .bindPopup('<strong>&#9733; Palacio de Anaya</strong><br>Meeting venue').addTo(map);
     points.push(venue);
+    var hotel = [parseFloat(el.getAttribute('data-hotel-lat')), parseFloat(el.getAttribute('data-hotel-lng'))];
+    L.marker(hotel, { icon: pin('fx-pin-hotel', 'H', 30), title: 'Hospedería Fonseca', zIndexOffset: 900 })
+      .bindPopup('<strong>H &middot; Hospeder&iacute;a Fonseca</strong><br>Rooms for participants').addTo(map);
+    points.push(hotel);
     map.fitBounds(points, { padding: [24, 24] });
   })();
   </script>
